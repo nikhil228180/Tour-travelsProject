@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Baba Tour & Travels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:#f2f5f9;color:#333;}
+
+/* Navbar (Glass Effect) */
+nav{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(15,32,39,0.75);
+    backdrop-filter:blur(12px);
+    z-index:999;
+}
+.logo{
+    font-size:1.7rem;
+    font-weight:700;
+    color:#fff;
+}
+.logo span{color:#25d366;}
+nav ul{display:flex;list-style:none;gap:30px;}
+nav ul li a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:500;
+    position:relative;
+}
+nav ul li a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:-5px;
+    width:0;height:2px;
+    background:#25d366;
+    transition:0.3s;
+}
+nav ul li a:hover::after{width:100%;}
+
+/* Hero Section */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+    padding:20px;
+}
+.hero h1{font-size:3.5rem;}
+.hero p{font-size:1.3rem;margin:15px 0 25px;}
+.hero a{
+    padding:14px 34px;
+    background:#25d366;
+    color:#fff;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow:0 0 20px rgba(37,211,102,0.6);
+}
+.hero a:hover{background:#1ebe5d;}
+
+/* Section */
+section{padding:90px 20px;max-width:1200px;margin:auto;}
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:50px;
+    color:#0f2027;
+}
+
+/* Cars */
+.cars{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+.car-card{
+    border-radius:20px;
+    overflow:hidden;
+    background:linear-gradient(145deg,#ffffff,#e6e9ef);
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    transition:0.4s;
+}
+.car-card:hover{
+    transform:translateY(-15px) scale(1.03);
+}
+.car-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+.car-content{text-align:center;padding:25px;}
+.car-content h3{font-size:1.7rem;}
+.car-content p{color:#555;margin:12px 0;}
+
+/* Booking Form */
+.form-box{
+    max-width:650px;
+    margin:auto;
+    background:rgba(255,255,255,0.9);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+.form-box input,
+.form-box select,
+.form-box textarea{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border-radius:12px;
+    border:1px solid #ccc;
+}
+.form-box button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:40px;
+    font-size:1.2rem;
+    font-weight:600;
+    background:linear-gradient(135deg,#25d366,#1ebe5d);
+    color:white;
+    cursor:pointer;
+}
+.form-box button:hover{opacity:0.9;}
+
+/* Contact */
+.contact{
+    background:linear-gradient(135deg,#0f2027,#203a43);
+    color:white;
+    text-align:center;
+    padding:70px 20px;
+}
+
+/* Footer */
+footer{
+    background:#0b1a1f;
+    color:#aaa;
+    text-align:center;
+    padding:15px;
+}
+
+/* WhatsApp Floating */
+.whatsapp{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    background:#25d366;
+    color:white;
+    padding:16px 20px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}
+    70%{box-shadow:0 0 0 25px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">🛕 Baba <span>Tour & Travels</span></div>
+  <ul>
+    <li><a href="#cars">Cars</a></li>
+    <li><a href="#booking">Booking</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div>
+    <h1>Travel With Comfort & Trust</h1>
+    <p>Local • Outstation • Family Trips • 24×7 Service</p>
+    <a href="#booking">Book Now</a>
+  </div>
+</div>
+
+<section id="cars">
+<h2 class="section-title">Our Premium Cars</h2>
+<div class="cars">
+  <div class="car-card">
+    <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6f2">
+    <div class="car-content">
+      <h3>Swift Dzire</h3>
+      <p>Luxury sedan for smooth & comfortable journeys.</p>
+    </div>
+  </div>
+  <div class="car-card">
+    <img src="https://images.unsplash.com/photo-1620891549027-942fdc95c8c0">
+    <div class="car-content">
+      <h3>Mahindra Bolero</h3>
+      <p>Powerful SUV for village & long-distance travel.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="booking">
+<h2 class="section-title">Instant Booking</h2>
+<div class="form-box">
+<form>
+  <input type="text" id="name" placeholder="Full Name" required>
+<input type="tel" id="phone" placeholder="Mobile Number" required>
+
+<select id="car" required>
+  <option value="">Select Car</option>
+  <option>Swift Dzire</option>
+  <option>Mahindra Bolero</option>
+</select>
+
+<input type="text" id="pickup" placeholder="Pickup Location" required>
+<input type="text" id="drop" placeholder="Drop Location" required>
+
+<textarea id="details" rows="4" placeholder="Travel Date & Details"></textarea>
+
+</form>
+</div>
+</section>
+
+<div class="contact" id="contact">
+<h2>Contact Baba Tour & Travels</h2>
+<p> Owner: Mr. Aman kr. Upadhyay , Mr. Bablu Tiwari</p>
+<p>📞 Call / WhatsApp: 7546816876 , 9709303046</p>
+<p>🚕 Safe • Affordable • Trusted Service</p>
+</div>
+
+<footer>
+© 2025 Baba Tour & Travels | Designed By Nikhil Upadhyay 
+</footer>
+
+<a class="whatsapp" href="https://wa.me/917546816876" target="_blank">💬 WhatsApp</a>
+<script>
+function sendWhatsApp() {
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var car = document.getElementById("car").value;
+    var pickup = document.getElementById("pickup").value;
+    var drop = document.getElementById("drop").value;
+    var details = document.getElementById("details").value;
+
+    if(name=="" || phone=="" || car=="" || pickup=="" || drop==""){
+        alert("Please fill all required fields");
+        return;
+    }
+
+    var message =
+        "🚕 *Baba Tour & Travels Booking* 🚕%0A%0A" +
+        "*Name:* " + name + "%0A" +
+        "*Mobile:* " + phone + "%0A" +
+        "*Car:* " + car + "%0A" +
+        "*Pickup:* " + pickup + "%0A" +
+        "*Drop:* " + drop + "%0A" +
+        "*Details:* " + details;
+
+    var url = "https://wa.me/917546816876?text=" + message;
+    window.open(url, "_blank");
+}
+</script>
+
+
+</body>
+</html>
