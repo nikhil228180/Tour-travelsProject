@@ -221,22 +221,28 @@ footer{
 <section id="booking">
 <h2 class="section-title">Instant Booking</h2>
 <div class="form-box">
-<form>
+
+<form onsubmit="return false;">
   <input type="text" id="name" placeholder="Full Name" required>
-<input type="tel" id="phone" placeholder="Mobile Number" required>
+  <input type="tel" id="phone" placeholder="Mobile Number" required>
 
-<select id="car" required>
-  <option value="">Select Car</option>
-  <option>Swift Dzire</option>
-  <option>Mahindra Bolero</option>
-</select>
+  <select id="car" required>
+    <option value="">Select Car</option>
+    <option>Swift Dzire</option>
+    <option>Mahindra Bolero</option>
+  </select>
 
-<input type="text" id="pickup" placeholder="Pickup Location" required>
-<input type="text" id="drop" placeholder="Drop Location" required>
+  <input type="text" id="pickup" placeholder="Pickup Location" required>
+  <input type="text" id="drop" placeholder="Drop Location" required>
 
-<textarea id="details" rows="4" placeholder="Travel Date & Details"></textarea>
+  <textarea id="details" rows="4" placeholder="Travel Date & Details"></textarea>
 
+  <!-- ✅ BUTTON ADDED -->
+  <button type="button" onclick="sendWhatsApp()">
+    Book on WhatsApp
+  </button>
 </form>
+
 </div>
 </section>
 
@@ -254,32 +260,34 @@ footer{
 <a class="whatsapp" href="https://wa.me/917546816876" target="_blank">💬 WhatsApp</a>
 <script>
 function sendWhatsApp() {
-    var name = document.getElementById("name").value;
-    var phone = document.getElementById("phone").value;
-    var car = document.getElementById("car").value;
-    var pickup = document.getElementById("pickup").value;
-    var drop = document.getElementById("drop").value;
-    var details = document.getElementById("details").value;
 
-    if(name=="" || phone=="" || car=="" || pickup=="" || drop==""){
-        alert("Please fill all required fields");
-        return;
-    }
+  var name = document.getElementById("name").value.trim();
+  var phone = document.getElementById("phone").value.trim();
+  var car = document.getElementById("car").value;
+  var pickup = document.getElementById("pickup").value.trim();
+  var drop = document.getElementById("drop").value.trim();
+  var details = document.getElementById("details").value.trim();
 
-    var message =
-        "🚕 *Baba Tour & Travels Booking* 🚕%0A%0A" +
-        "*Name:* " + name + "%0A" +
-        "*Mobile:* " + phone + "%0A" +
-        "*Car:* " + car + "%0A" +
-        "*Pickup:* " + pickup + "%0A" +
-        "*Drop:* " + drop + "%0A" +
-        "*Details:* " + details;
+  if (!name || !phone || !car || !pickup || !drop) {
+    alert("Please fill all required fields");
+    return;
+  }
 
-    var url = "https://wa.me/917546816876?text=" + message;
-    window.open(url, "_blank");
+  var message =
+    "🚕 Baba Tour & Travels Booking 🚕\n\n" +
+    "Name: " + name + "\n" +
+    "Mobile: " + phone + "\n" +
+    "Car: " + car + "\n" +
+    "Pickup: " + pickup + "\n" +
+    "Drop: " + drop + "\n" +
+    "Details: " + details;
+
+  var encodedMessage = encodeURIComponent(message);
+  var whatsappURL = "https://wa.me/917546816876?text=" + encodedMessage;
+
+  window.open(whatsappURL, "_blank");
 }
 </script>
-
 
 </body>
 </html>
